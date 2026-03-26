@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIMA — Hub Magnético 6 en 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f3;
+    --gray: #1a1a1a;
+    --gray2: #2a2a2a;
+    --gray3: #888;
+    --accent: #e8e0d0;
+    --gold: #c9b48a;
+    --text: #f0ede8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gray3); text-decoration: none; transition: color 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--white); color: var(--black);
+    padding: 10px 24px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--gold); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,180,138,0.08) 0%, transparent 70%), var(--black);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    opacity: 0; animation: fadeUp 0.9s ease 0.35s forwards;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--gray3); max-width: 560px;
+    margin: 32px auto 0; line-height: 1.7;
+    opacity: 0; animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+  .hero-actions {
+    margin-top: 48px; display: flex; gap: 16px; justify-content: center;
+    opacity: 0; animation: fadeUp 0.9s ease 0.65s forwards;
+  }
+  .btn-primary {
+    background: var(--white); color: var(--black);
+    padding: 16px 40px; text-decoration: none;
+    font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 16px 40px; text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--white); }
+  .hero-stars {
+    margin-top: 56px; display: flex; align-items: center; gap: 12px;
+    opacity: 0; animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+  .stars { color: var(--gold); font-size: 18px; letter-spacing: 2px; }
+  .hero-stars span { font-size: 13px; color: var(--gray3); }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden; background: var(--gray);
+  }
+  .marquee-track {
+    display: flex; gap: 80px; width: max-content;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px; letter-spacing: 4px; color: var(--gray3);
+    white-space: nowrap; text-transform: uppercase;
+  }
+  .marquee-item span { color: var(--gold); margin-right: 80px; }
+
+  /* SECTION COMMONS */
+  section { padding: 120px 48px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; display: block;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 0.95; letter-spacing: 1px; color: var(--white);
+  }
+  .section-title em { color: var(--gold); font-style: normal; }
+
+  /* PROBLEMA */
+  .problem { background: var(--gray); }
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .problem-left {}
+  .problem-desc {
+    margin-top: 32px; font-size: 18px; line-height: 1.8; color: var(--gray3); max-width: 520px;
+  }
+  .problem-right { display: grid; gap: 24px; }
+  .problem-card {
+    padding: 32px; background: var(--black);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .problem-card:hover { border-color: var(--gold); transform: translateX(6px); }
+  .problem-card h4 { font-size: 18px; font-weight: 600; margin-bottom: 10px; color: var(--white); }
+  .problem-card p { font-size: 15px; color: var(--gray3); line-height: 1.7; }
+  .problem-card .icon { font-size: 28px; margin-bottom: 16px; }
+
+  /* BENEFICIOS */
+  .benefits { background: var(--black); }
+  .benefits-inner { max-width: 1200px; margin: 0 auto; }
+  .benefits-header { text-align: center; margin-bottom: 80px; }
+  .benefits-header p { margin-top: 20px; font-size: 18px; color: var(--gray3); max-width: 560px; margin-left: auto; margin-right: auto; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .benefit-item {
+    padding: 48px 40px; background: var(--gray);
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.25s;
+  }
+  .benefit-item:hover { background: var(--gray2); }
+  .benefit-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 72px;
+    color: rgba(201,180,138,0.15); line-height: 1; margin-bottom: 12px;
+  }
+  .benefit-item h3 { font-size: 20px; font-weight: 600; color: var(--white); margin-bottom: 12px; }
+  .benefit-item p { font-size: 15px; color: var(--gray3); line-height: 1.7; }
+
+  /* COMPARACION */
+  .comparison { background: var(--gray); }
+  .comparison-inner { max-width: 960px; margin: 0 auto; }
+  .comparison-header { text-align: center; margin-bottom: 64px; }
+  .comp-table { width: 100%; border-collapse: collapse; }
+  .comp-table thead th {
+    padding: 20px 32px; text-align: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px;
+  }
+  .comp-table thead th:first-child { text-align: left; color: var(--gray3); font-size: 14px; }
+  .comp-table thead th.col-aima { color: var(--white); background: var(--black); }
+  .comp-table thead th.col-other { color: var(--gray3); }
+  .comp-table td {
+    padding: 18px 32px; border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px; color: var(--gray3);
+  }
+  .comp-table td:first-child { font-weight: 500; color: var(--accent); font-size: 14px; }
+  .comp-table td.col-aima {
+    text-align: center; background: rgba(0,0,0,0.3);
+    color: var(--gold); font-weight: 600; font-size: 20px;
+  }
+  .comp-table td.col-other { text-align: center; font-size: 20px; }
+
+  /* PROFESIONALES */
+  .pros { background: var(--black); }
+  .pros-inner { max-width: 1200px; margin: 0 auto; }
+  .pros-header { margin-bottom: 64px; }
+  .pros-tabs { display: flex; gap: 0; flex-wrap: wrap; margin-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .pro-tab {
+    padding: 16px 28px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 600; cursor: pointer; color: var(--gray3); border: none;
+    background: transparent; transition: all 0.2s; border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .pro-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .pro-tab:hover { color: var(--white); }
+  .pro-content { display: none; }
+  .pro-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .pro-text h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(32px, 5vw, 52px);
+    color: var(--white); line-height: 1; margin-bottom: 24px;
+  }
+  .pro-text p { font-size: 17px; color: var(--gray3); line-height: 1.8; margin-bottom: 32px; }
+  .pro-perks { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .pro-perks li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--text); }
+  .pro-perks li::before { content: '→'; color: var(--gold); flex-shrink: 0; font-weight: 700; }
+  .pro-visual {
+    background: var(--gray); aspect-ratio: 4/3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.06); padding: 40px;
+    text-align: center;
+  }
+  .pro-visual .big-icon { font-size: 80px; margin-bottom: 20px; }
+  .pro-visual .pro-stat {
+    font-family: 'Bebas Neue', sans-serif; font-size: 72px; color: var(--gold); line-height: 1;
+  }
+  .pro-visual .pro-stat-label { font-size: 14px; color: var(--gray3); letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+
+  /* SPECS */
+  .specs { background: var(--gray); }
+  .specs-inner { max-width: 1200px; margin: 0 auto; }
+  .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 64px; }
+  .spec-list { display: flex; flex-direction: column; }
+  .spec-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .spec-row:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+  .spec-key { font-size: 13px; color: var(--gray3); letter-spacing: 1px; text-transform: uppercase; }
+  .spec-val { font-size: 15px; font-weight: 600; color: var(--white); text-align: right; }
+  .specs-visual {
+    background: var(--black); border: 1px solid rgba(255,255,255,0.06);
+    padding: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 400px; position: relative; overflow: hidden;
+  }
+  .specs-circle {
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 2px solid rgba(201,180,138,0.3);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .specs-circle::before {
+    content: ''; position: absolute; inset: 12px; border-radius: 50%;
+    border: 1px solid rgba(201,180,138,0.15);
+  }
+  .specs-circle-inner {
+    text-align: center;
+  }
+  .specs-circle-inner .num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 60px; color: var(--white); line-height: 1;
+  }
+  .specs-circle-inner .label {
+    font-size: 12px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase;
+  }
+  .specs-ports {
+    margin-top: 40px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+  }
+  .port-tag {
+    padding: 8px 16px; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1); font-size: 12px;
+    letter-spacing: 1px; text-transform: uppercase; font-family: 'DM Mono', monospace;
+    color: var(--gray3);
+  }
+
+  /* REVIEWS */
+  .reviews { background: var(--black); }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; }
+  .reviews-header { text-align: center; margin-bottom: 64px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .review-card {
+    padding: 40px 36px; background: var(--gray);
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: all 0.25s;
+  }
+  .review-card:hover { border-color: rgba(201,180,138,0.3); transform: translateY(-4px); }
+  .review-stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 20px; }
+  .review-text { font-size: 15px; line-height: 1.8; color: var(--accent); margin-bottom: 24px; font-style: italic; }
+  .review-text strong { color: var(--white); font-style: normal; }
+  .review-author { font-size: 13px; color: var(--gray3); }
+  .review-author span { color: var(--gold); }
+
+  /* STATS */
+  .stats { background: var(--gray); padding: 80px 48px; }
+  .stats-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  }
+  .stat-block {
+    padding: 48px 32px; text-align: center; background: var(--black);
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--white); line-height: 1;
+  }
+  .stat-num em { color: var(--gold); font-style: normal; }
+  .stat-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray3); margin-top: 8px; }
+
+  /* FAQ */
+  .faq { background: var(--black); }
+  .faq-inner { max-width: 800px; margin: 0 auto; }
+  .faq-header { text-align: center; margin-bottom: 64px; }
+  .faq-item { border-top: 1px solid rgba(255,255,255,0.08); }
+  .faq-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .faq-q {
+    padding: 24px 0; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-size: 16px; font-weight: 500; color: var(--white);
+    transition: color 0.2s; user-select: none;
+  }
+  .faq-q:hover { color: var(--gold); }
+  .faq-q .toggle {
+    font-size: 24px; color: var(--gold); flex-shrink: 0; margin-left: 20px;
+    transition: transform 0.3s;
+  }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s;
+    font-size: 15px; color: var(--gray3); line-height: 1.8;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 24px; }
+  .faq-item.open .toggle { transform: rotate(45deg); }
+
+  /* CTA FINAL */
+  .cta-final {
+    padding: 160px 48px;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,180,138,0.1) 0%, transparent 70%), var(--gray);
+    text-align: center;
+  }
+  .cta-final h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 10vw, 120px);
+    line-height: 0.9; color: var(--white); margin-bottom: 32px;
+  }
+  .cta-final h2 em { color: var(--gold); font-style: normal; }
+  .cta-final p { font-size: 18px; color: var(--gray3); max-width: 480px; margin: 0 auto 48px; line-height: 1.7; }
+  .cta-badges { display: flex; gap: 32px; justify-content: center; margin-top: 48px; flex-wrap: wrap; }
+  .badge {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--gray3); letter-spacing: 1px;
+  }
+  .badge-icon { font-size: 20px; }
+
+  /* FOOTER */
+  footer {
+    padding: 60px 48px; background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 4px; color: var(--white);
+  }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a { font-size: 13px; color: var(--gray3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 12px; color: rgba(136,136,136,0.5); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .problem-grid, .pros-content.active, .specs-grid, .reviews-grid { grid-template-columns: 1fr; gap: 40px; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 100px 24px 60px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 560px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .hero-actions { flex-direction: column; }
+    .pros-tabs { gap: 0; }
+    .pro-tab { padding: 12px 16px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AIMA</div>
+  <ul class="nav-links">
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#profesionales">Para vos</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="https://www.aimatech.com.ar/products/aima-dock-magnetico-6-en-1-ssd" class="nav-cta" target="_blank">Comprar ahora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-eyebrow">Hub Magnético 6 en 1 · Tecnología AIMA</span>
+  <h1>TODO LO QUE<br>NECESITÁS.<br><em>EN UNO.</em></h1>
+  <p class="hero-sub">Un solo dispositivo. Seis conexiones simultáneas. Diseñado para quienes no tienen tiempo que perder.</p>
+  <div class="hero-actions">
+    <a href="https://www.aimatech.com.ar/products/aima-dock-magnetico-6-en-1-ssd" class="btn-primary" target="_blank">Comprar — $129.900</a>
+    <a href="#beneficios" class="btn-secondary">Ver beneficios</a>
+  </div>
+  <div class="hero-stars">
+    <span class="stars">★★★★★</span>
+    <span>4.9 excelente · +120.000 usuarios en Argentina</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">USB-C <span>·</span></span>
+    <span class="marquee-item">HDMI 4K 60Hz <span>·</span></span>
+    <span class="marquee-item">USB-A 3.0 <span>·</span></span>
+    <span class="marquee-item">Lector SD <span>·</span></span>
+    <span class="marquee-item">MagSafe Compatible <span>·</span></span>
+    <span class="marquee-item">Carga PD 100W <span>·</span></span>
+    <span class="marquee-item">10 Gbps <span>·</span></span>
+    <span class="marquee-item">SSD hasta 8TB <span>·</span></span>
+    <span class="marquee-item">USB-C <span>·</span></span>
+    <span class="marquee-item">HDMI 4K 60Hz <span>·</span></span>
+    <span class="marquee-item">USB-A 3.0 <span>·</span></span>
+    <span class="marquee-item">Lector SD <span>·</span></span>
+    <span class="marquee-item">MagSafe Compatible <span>·</span></span>
+    <span class="marquee-item">Carga PD 100W <span>·</span></span>
+    <span class="marquee-item">10 Gbps <span>·</span></span>
+    <span class="marquee-item">SSD hasta 8TB <span>·</span></span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="problem">
+  <div class="problem-grid">
+    <div class="problem-left">
+      <span class="section-label">El problema</span>
+      <h2 class="section-title">EL CAOS DE<br>LOS <em>CABLES</em><br>TERMINÓ.</h2>
+      <p class="problem-desc">Cuántos adaptadores usás por día? Cuántas veces perdiste un archivo por no tener dónde guardarlo? AIMA resuelve todo eso con un solo dispositivo magnético.</p>
+    </div>
+    <div class="problem-right">
+      <div class="problem-card">
+        <div class="icon">🔌</div>
+        <h4>Demasiados adaptadores</h4>
+        <p>USB-C, HDMI, SD, USB-A… cada uno por separado. Bolsos llenos de cables que siempre perdés justo cuando los necesitás.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">💾</div>
+        <h4>Almacenamiento limitado</h4>
+        <p>El teléfono lleno, la notebook sin espacio, los archivos en cinco lugares distintos. El desorden digital te frena.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">⚡</div>
+        <h4>Transferencias lentas</h4>
+        <p>Minutos esperando que pasen fotos y videos. Tiempo muerto que se acumula todos los días.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="benefits" id="beneficios">
+  <div class="benefits-inner">
+    <div class="benefits-header">
+      <span class="section-label">Por qué AIMA</span>
+      <h2 class="section-title">SEIS FUNCIONES.<br><em>UN DISPOSITIVO.</em></h2>
+      <p>Todo lo que necesitás para trabajar, crear y conectar — integrado y listo para usar.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="benefit-num">01</div>
+        <h3>Conexión Magnética MagSafe</h3>
+        <p>Compatible con iPhone 15 y superior. Se engancha solo, queda firme, no se mueve. Olvidate de acomodar el cable.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">02</div>
+        <h3>Salida HDMI 4K 60Hz</h3>
+        <p>Conectá tu monitor, pantalla o proyector en 4K fluido. Sin lag, sin interrupciones. Ideal para presentaciones y trabajo visual.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">03</div>
+        <h3>Carga PD 100W</h3>
+        <p>Cargá tu notebook y teléfono al mismo tiempo sin sacrificar ningún otro puerto. Potencia real para sesiones largas.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">04</div>
+        <h3>Transferencia hasta 10 Gbps</h3>
+        <p>Pasá fotos RAW, videos 4K y archivos pesados en segundos. Velocidad profesional en tus manos.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">05</div>
+        <h3>Ranura SSD hasta 8TB</h3>
+        <p>Almacenamiento integrado expandible. Guardá todo tu trabajo directamente desde el hub, sin depender de la nube.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">06</div>
+        <h3>Aluminio con disipación térmica</h3>
+        <p>Diseño premium que disipa el calor de manera eficiente. Usalo horas seguidas sin que se caliente ni baje el rendimiento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARACION -->
+<section class="comparison">
+  <div class="comparison-inner">
+    <div class="comparison-header">
+      <span class="section-label">Comparación</span>
+      <h2 class="section-title">AIMA VS.<br><em>EL RESTO.</em></h2>
+    </div>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="col-aima">AIMA</th>
+          <th class="col-other">Otras marcas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Conexión magnética MagSafe</td>
+          <td class="col-aima">✓</td>
+          <td class="col-other">✗</td>
+        </tr>
+        <tr>
+          <td>Ranura SSD integrada (hasta 8TB)</td>
+          <td class="col-aima">✓</td>
+          <td class="col-other">✗</td>
+        </tr>
+        <tr>
+          <td>Salida 4K 60Hz</td>
+          <td class="col-aima">✓</td>
+          <td class="col-other">Limitado</td>
+        </tr>
+        <tr>
+          <td>Transferencia 10 Gbps</td>
+          <td class="col-aima">✓</td>
+          <td class="col-other">✗</td>
+        </tr>
+        <tr>
+          <td>Carga PD 100W</td>
+          <td class="col-aima">✓</td>
+          <td class="col-other">Parcial</td>
+        </tr>
+        <tr>
+          <td>Disipación térmica en aluminio</td>
+          <td class="col-aima">✓</td>
+          <td class="col-other">✗</td>
+        </tr>
+        <tr>
+          <td>6 funciones en 1 solo dispositivo</td>
+          <td class="col-aima">✓</td>
+          <td class="col-other">✗</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PROFESIONALES -->
+<section class="pros" id="profesionales">
+  <div class="pros-inner">
+    <div class="pros-header">
+      <span class="section-label">Para vos</span>
+      <h2 class="section-title">DISEÑADO PARA<br><em>TU TRABAJO.</em></h2>
+    </div>
+    <div class="pros-tabs">
+      <button class="pro-tab active" onclick="showPro('creator')">Content Creator</button>
+      <button class="pro-tab" onclick="showPro('foto')">Fotógrafo</button>
+      <button class="pro-tab" onclick="showPro('online')">Trabajo Online</button>
+      <button class="pro-tab" onclick="showPro('estudiante')">Estudiante</button>
+      <button class="pro-tab" onclick="showPro('diseñador')">Diseñador</button>
+    </div>
+
+    <div class="pro-content active" id="pro-creator">
+      <div class="pro-text">
+        <h3>PARA EL CONTENT CREATOR</h3>
+        <p>Grabás, editás y publicás desde un solo hub. Sin interrumpir el flujo. Sin esperar que transfiera. Sin quedarte sin batería a mitad de una sesión.</p>
+        <ul class="pro-perks">
+          <li>Transferí videos 4K al SSD en segundos para editar al instante</li>
+          <li>Conectá monitor externo en 4K para editar con más pantalla</li>
+          <li>Cargá tu teléfono y notebook mientras seguís trabajando</li>
+          <li>Lector SD para importar fotos y videos de la cámara directo</li>
+        </ul>
+      </div>
+      <div class="pro-visual">
+        <div class="big-icon">🎬</div>
+        <div class="pro-stat">10x</div>
+        <div class="pro-stat-label">más rápido que un USB convencional</div>
+      </div>
+    </div>
+
+    <div class="pro-content" id="pro-foto">
+      <div class="pro-text">
+        <h3>PARA EL FOTÓGRAFO</h3>
+        <p>Terminás una sesión y pasás todo al instante. Sin esperar, sin cables enredados. El lector SD integrado y los 10 Gbps hacen que importar 2.000 RAWs sea cuestión de minutos.</p>
+        <ul class="pro-perks">
+          <li>Lector SD nativo — importá directo desde la cámara</li>
+          <li>SSD integrado para backup inmediato de cada sesión</li>
+          <li>Monitor externo 4K para revisar fotos en detalle</li>
+          <li>Un solo dispositivo reemplaza 3 adaptadores distintos</li>
+        </ul>
+      </div>
+      <div class="pro-visual">
+        <div class="big-icon">📸</div>
+        <div class="pro-stat">8TB</div>
+        <div class="pro-stat-label">de almacenamiento expandible</div>
+      </div>
+    </div>
+
+    <div class="pro-content" id="pro-online">
+      <div class="pro-text">
+        <h3>PARA EL TRABAJO ONLINE</h3>
+        <p>Calls, presentaciones, múltiples pantallas y la notebook siempre cargada. AIMA convierte cualquier escritorio en una estación de trabajo profesional.</p>
+        <ul class="pro-perks">
+          <li>Monitor externo 4K para ver más sin cansar la vista</li>
+          <li>Carga PD 100W — la notebook siempre al 100%</li>
+          <li>Escritorio limpio, sin cables, sin adaptadores sueltos</li>
+          <li>Conectá todos tus dispositivos simultáneamente</li>
+        </ul>
+      </div>
+      <div class="pro-visual">
+        <div class="big-icon">💻</div>
+        <div class="pro-stat">100W</div>
+        <div class="pro-stat-label">de carga simultánea PD</div>
+      </div>
+    </div>
+
+    <div class="pro-content" id="pro-estudiante">
+      <div class="pro-text">
+        <h3>PARA EL ESTUDIANTE</h3>
+        <p>De la cursada al parcial al proyecto final — todo desde un mismo hub. Más organización, más velocidad, menos tiempo perdido.</p>
+        <ul class="pro-perks">
+          <li>Guardá apuntes y proyectos en el SSD integrado siempre a mano</li>
+          <li>Presentaciones en 4K desde la notebook sin adaptadores extra</li>
+          <li>Un solo dispositivo para todo lo que necesitás</li>
+          <li>Compacto y fácil de llevar a cualquier lado</li>
+        </ul>
+      </div>
+      <div class="pro-visual">
+        <div class="big-icon">🎓</div>
+        <div class="pro-stat">6en1</div>
+        <div class="pro-stat-label">funciones en un solo dispositivo</div>
+      </div>
+    </div>
+
+    <div class="pro-content" id="pro-diseñador">
+      <div class="pro-text">
+        <h3>PARA EL DISEÑADOR</h3>
+        <p>Trabajás con archivos grandes, colores precisos y múltiples pantallas. AIMA te da la velocidad y la conectividad que necesitás para que nada te frene.</p>
+        <ul class="pro-perks">
+          <li>Salida 4K 60Hz para colores y detalles perfectos</li>
+          <li>Transferencia de archivos pesados en segundos reales</li>
+          <li>Escritorio minimalista y profesional, cero cables sueltos</li>
+          <li>SSD integrado para guardar proyectos y backups al instante</li>
+        </ul>
+      </div>
+      <div class="pro-visual">
+        <div class="big-icon">🎨</div>
+        <div class="pro-stat">4K</div>
+        <div class="pro-stat-label">salida HDMI a 60Hz</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat-block">
+      <div class="stat-num">+<em>120</em>K</div>
+      <div class="stat-label">Usuarios en Argentina</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num"><em>4.9</em>★</div>
+      <div class="stat-label">Rating promedio</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num"><em>10</em>Gbps</div>
+      <div class="stat-label">Velocidad de transferencia</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num"><em>8</em>TB</div>
+      <div class="stat-label">Almacenamiento máximo</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="specs" id="specs">
+  <div class="specs-inner">
+    <span class="section-label">Especificaciones</span>
+    <h2 class="section-title">INGENIERÍA<br><em>DE ALTO NIVEL.</em></h2>
+    <div class="specs-grid">
+      <div class="spec-list">
+        <div class="spec-row"><span class="spec-key">Conexión principal</span><span class="spec-val">USB-C Magnético</span></div>
+        <div class="spec-row"><span class="spec-key">Compatibilidad</span><span class="spec-val">MagSafe (iPhone 15+)</span></div>
+        <div class="spec-row"><span class="spec-key">Salida de video</span><span class="spec-val">HDMI 4K @ 60Hz</span></div>
+        <div class="spec-row"><span class="spec-key">Velocidad de datos</span><span class="spec-val">hasta 10 Gbps</span></div>
+        <div class="spec-row"><span class="spec-key">Carga Power Delivery</span><span class="spec-val">100W</span></div>
+        <div class="spec-row"><span class="spec-key">Ranura SSD</span><span class="spec-val">hasta 8TB</span></div>
+        <div class="spec-row"><span class="spec-key">Lector de tarjetas</span><span class="spec-val">SD / MicroSD</span></div>
+        <div class="spec-row"><span class="spec-key">Material</span><span class="spec-val">Aluminio con disipación térmica</span></div>
+        <div class="spec-row"><span class="spec-key">Entrega</span><span class="spec-val">Envío gratis a todo el país</span></div>
+      </div>
+      <div class="specs-visual">
+        <div class="specs-circle">
+          <div class="specs-circle-inner">
+            <div class="num">6</div>
+            <div class="label">en 1</div>
+          </div>
+        </div>
+        <div class="specs-ports">
+          <span class="port-tag">USB-C</span>
+          <span class="port-tag">HDMI</span>
+          <span class="port-tag">USB-A</span>
+          <span class="port-tag">SD</span>
+          <span class="port-tag">SSD</span>
+          <span class="port-tag">PD 100W</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <span class="section-label">Reviews reales</span>
+      <h2 class="section-title">LO QUE DICEN<br><em>LOS USUARIOS.</em></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Conecto el iPhone, SSD y monitor en un toque. <strong>Cero cables dando vueltas</strong> y todo queda firme."</p>
+        <p class="review-author">Sofía G. · CABA <span>✓ Verificado</span></p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Uso HDMI + carga + USB al mismo tiempo <strong>sin que baje la performance</strong>. Se siente pro."</p>
+        <p class="review-author">Mateo R. · Córdoba <span>✓ Verificado</span></p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Paso material al SSD <strong>súper rápido</strong>. Me ahorra tiempo todos los días. Para laburo de video es clave."</p>
+        <p class="review-author">Bruno T. · Posadas <span>✓ Verificado</span></p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Notebook, tablet y celu conectados al mismo tiempo. <strong>Quedó mi escritorio impecable.</strong>"</p>
+        <p class="review-author">Valentina R. · Mendoza <span>✓ Verificado</span></p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"El aluminio y la disipación se notan. <strong>Lo uso horas y no levanta temperatura rara.</strong> Se siente premium."</p>
+        <p class="review-author">Tomás S. · Bahía Blanca <span>✓ Verificado</span></p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Se engancha firme y queda estable. <strong>No se mueve aunque lo use con trípode.</strong> MagSafe impecable."</p>
+        <p class="review-author">Emilia G. · CABA <span>✓ Verificado</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <span class="section-label">Preguntas frecuentes</span>
+      <h2 class="section-title">DUDAS<br><em>RESUELTAS.</em></h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Es compatible con mi iPhone? <span class="toggle">+</span></div>
+      <div class="faq-a">Sí, es compatible con iPhone 15 y versiones superiores gracias a la tecnología MagSafe. Para modelos anteriores funciona también pero sin la conexión magnética.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Funciona con cualquier notebook? <span class="toggle">+</span></div>
+      <div class="faq-a">Funciona con cualquier notebook o computadora que tenga puerto USB-C. Compatible con Mac, Windows y Linux.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿El SSD viene incluido? <span class="toggle">+</span></div>
+      <div class="faq-a">El hub incluye la ranura SSD. El módulo de almacenamiento se consigue por separado según la capacidad que necesites (hasta 8TB).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Los envíos son a todo el país? <span class="toggle">+</span></div>
+      <div class="faq-a">Sí, envíos gratis a toda Argentina. Envíos en el día para CABA y GBA. Pago 100% seguro con Mercado Pago.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Puedo cargar y transferir datos al mismo tiempo? <span class="toggle">+</span></div>
+      <div class="faq-a">Absolutamente. El AIMA Hub está diseñado para uso simultáneo de todos sus puertos. Podés cargar a 100W mientras transferís a 10 Gbps y usás el monitor externo al mismo tiempo.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Se calienta con uso prolongado? <span class="toggle">+</span></div>
+      <div class="faq-a">No. El cuerpo de aluminio actúa como disipador térmico pasivo. Podés usarlo horas seguidas sin que baje el rendimiento ni se caliente de manera preocupante.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <span class="section-label">Últimas unidades</span>
+  <h2>HACÉ EL<br><em>UPGRADE</em><br>HOY.</h2>
+  <p>Un solo dispositivo que transforma tu setup. Envío gratis. Pago seguro. Llegada garantizada.</p>
+  <a href="https://www.aimatech.com.ar/products/aima-dock-magnetico-6-en-1-ssd" class="btn-primary" target="_blank">Comprar AIMA Hub — $129.900</a>
+  <div class="cta-badges">
+    <div class="badge"><span class="badge-icon">🚚</span> Envío gratis a todo el país</div>
+    <div class="badge"><span class="badge-icon">🔒</span> Pago 100% seguro</div>
+    <div class="badge"><span class="badge-icon">⚡</span> Envío en el día CABA y GBA</div>
+    <div class="badge"><span class="badge-icon">⭐</span> 4.9 · +120.000 usuarios</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AIMA</div>
+  <div class="footer-links">
+    <a href="https://www.aimatech.com.ar/pages/contact" target="_blank">Contacto</a>
+    <a href="https://www.aimatech.com.ar/products/aima-dock-magnetico-6-en-1-ssd" target="_blank">Comprar</a>
+  </div>
+  <p class="footer-copy">© 2025 AIMA Tech. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+  function showPro(id) {
+    document.querySelectorAll('.pro-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.pro-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('pro-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
